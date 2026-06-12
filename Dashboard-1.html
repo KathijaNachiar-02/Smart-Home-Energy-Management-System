@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard &mdash; Smart Home EMS</title>
+  <meta name="description" content="Real-time energy dashboard for your smart home — voltage, current, power, and billing at a glance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style-1.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <h2><i class="fa-solid fa-bolt"></i> Smart Home EMS</h2>
+    <ul>
+      <li><a href="index-1.html"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="Dashboard-1.html" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="appliances-1.html"><i class="fa-solid fa-plug"></i> Appliances</a></li>
+      <li><a href="about-1.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+      <li><button id="theme-btn" class="theme-toggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- REAL-TIME STATS — Progress Rings + Standard Cards -->
+    <div class="grid">
+      <div class="card progress-ring-card">
+        <div class="progress-ring-wrapper">
+          <svg viewBox="0 0 140 140">
+            <circle class="progress-ring-bg" cx="70" cy="70" r="58"></circle>
+            <circle class="progress-ring-fill success" cx="70" cy="70" r="58"
+              stroke-dasharray="364.42" stroke-dashoffset="364.42"
+              data-ring-percent="92"></circle>
+          </svg>
+          <div class="progress-ring-value">
+            <span class="ring-number" data-counter="230">0</span>
+            <span class="ring-unit">Volts</span>
+          </div>
+        </div>
+        <h3><i class="fa-solid fa-bolt"></i> Voltage</h3>
+      </div>
+
+      <div class="card stat">
+        <h3><i class="fa-solid fa-water"></i> Current</h3>
+        <p><span data-counter="3.2" data-decimals="1">0</span> A</p>
+      </div>
+
+      <div class="card progress-ring-card">
+        <div class="progress-ring-wrapper">
+          <svg viewBox="0 0 140 140">
+            <circle class="progress-ring-bg" cx="70" cy="70" r="58"></circle>
+            <circle class="progress-ring-fill danger" cx="70" cy="70" r="58"
+              stroke-dasharray="364.42" stroke-dashoffset="364.42"
+              data-ring-percent="68"></circle>
+          </svg>
+          <div class="progress-ring-value">
+            <span class="ring-number" data-counter="736">0</span>
+            <span class="ring-unit">Watts</span>
+          </div>
+        </div>
+        <h3><i class="fa-solid fa-fire-flame-curved"></i> Power</h3>
+      </div>
+
+      <div class="card stat success">
+        <h3><i class="fa-solid fa-leaf"></i> Energy Used</h3>
+        <p><span data-counter="5.4" data-decimals="1">0</span> kWh</p>
+      </div>
+    </div>
+
+    <!-- DATA SUMMARY CARDS (from CSV) -->
+    <div class="grid" id="csv-summary-grid">
+      <div class="card stat">
+        <h3><i class="fa-solid fa-database"></i> Total Records</h3>
+        <p><span id="stat-records" data-counter="0">0</span></p>
+      </div>
+      <div class="card stat success">
+        <h3><i class="fa-solid fa-bolt-lightning"></i> Total Energy</h3>
+        <p><span id="stat-total-energy" data-counter="0" data-decimals="0">0</span> <small>kWh</small></p>
+      </div>
+      <div class="card stat">
+        <h3><i class="fa-solid fa-gauge-high"></i> Avg per Record</h3>
+        <p><span id="stat-avg-energy" data-counter="0" data-decimals="2">0</span> <small>kWh</small></p>
+      </div>
+      <div class="card stat danger">
+        <h3><i class="fa-solid fa-indian-rupee-sign"></i> Total Est. Bill</h3>
+        <p>₹ <span id="stat-bill" data-counter="0" data-decimals="0">0</span></p>
+      </div>
+    </div>
+
+    <!-- APPLIANCE BREAKDOWN — Doughnut Chart -->
+    <div class="card">
+      <h2><i class="fa-solid fa-chart-pie"></i> Energy by Appliance</h2>
+      <p class="small-text" style="margin-top:4px;">Breakdown from 100,000 consumption records</p>
+      <div class="chart-container" style="height:360px;">
+        <canvas id="applianceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- MONTHLY TREND — Line Chart -->
+    <div class="card">
+      <h2><i class="fa-solid fa-chart-area"></i> Monthly Consumption Trend</h2>
+      <p class="small-text" style="margin-top:4px;">kWh consumption over 13 months of data</p>
+      <div class="chart-container">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </div>
+
+    <!-- TWO-COLUMN: Season + Hourly -->
+    <div class="grid grid-2col">
+      <!-- SEASONAL BREAKDOWN — Bar Chart -->
+      <div class="card">
+        <h2><i class="fa-solid fa-sun"></i> Seasonal Breakdown</h2>
+        <div class="chart-container" style="height:280px;">
+          <canvas id="seasonChart"></canvas>
+        </div>
+      </div>
+
+      <!-- HOURLY PATTERN — Area Chart -->
+      <div class="card">
+        <h2><i class="fa-solid fa-clock"></i> Hourly Usage Pattern</h2>
+        <div class="chart-container" style="height:280px;">
+          <canvas id="hourlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTIMATED BILL -->
+    <div class="card">
+      <h2><i class="fa-solid fa-indian-rupee-sign"></i> Current Estimated Bill</h2>
+      <p class="highlight-bill" style="margin-top:10px;">₹ <span data-counter="38.00" data-decimals="2">0</span></p>
+      <p class="small-text" style="margin-top:5px;">Based on real-time domestic tariff rate</p>
+    </div>
+
+  </div>
+
+  <script src="script-1.js"></script>
+</body>
+
+</html>

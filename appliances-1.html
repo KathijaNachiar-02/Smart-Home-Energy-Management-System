@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Appliances — Smart Home EMS</title>
+  <meta name="description" content="Control and monitor your smart home appliances remotely with instant feedback.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style-1.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <h2><i class="fa-solid fa-bolt"></i> Smart Home EMS</h2>
+    <ul>
+      <li><a href="index-1.html"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="Dashboard-1.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="appliances-1.html" class="active"><i class="fa-solid fa-plug"></i> Appliances</a></li>
+      <li><a href="about-1.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+      <li><button id="theme-btn" class="theme-toggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2><i class="fa-solid fa-plug"></i> Appliance Control</h2>
+      <p class="small-text" style="margin-top:10px;">Toggle and monitor your smart devices remotely with instant
+        feedback.</p>
+    </div>
+
+    <div class="appliances-grid">
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div>
+            <div class="appliance-name">Living Room Light</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a1" class="toggle" onclick="toggleSwitch('a1')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-bed"></i></div>
+          <div>
+            <div class="appliance-name">Bedroom Light</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a2" class="toggle" onclick="toggleSwitch('a2')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+          <div>
+            <div class="appliance-name">Kitchen Light</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a3" class="toggle" onclick="toggleSwitch('a3')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-fan"></i></div>
+          <div>
+            <div class="appliance-name">Ceiling Fan</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a4" class="toggle" onclick="toggleSwitch('a4')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-snowflake"></i></div>
+          <div>
+            <div class="appliance-name">Air Conditioner</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a5" class="toggle" onclick="toggleSwitch('a5')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-temperature-empty"></i></div>
+          <div>
+            <div class="appliance-name">Refrigerator</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a6" class="toggle" onclick="toggleSwitch('a6')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+          <div>
+            <div class="appliance-name">Water Pump</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a7" class="toggle" onclick="toggleSwitch('a7')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-shirt"></i></div>
+          <div>
+            <div class="appliance-name">Washing Machine</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a8" class="toggle" onclick="toggleSwitch('a8')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-fire-burner"></i></div>
+          <div>
+            <div class="appliance-name">Gas Safety System</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a9" class="toggle" onclick="toggleSwitch('a9')"></div>
+      </div>
+      <div class="appliance-card">
+        <div class="appliance-info">
+          <div class="appliance-icon"><i class="fa-solid fa-bell"></i></div>
+          <div>
+            <div class="appliance-name">Security Alarm</div>
+            <div class="appliance-status">Off</div>
+          </div>
+        </div>
+        <div id="a10" class="toggle" onclick="toggleSwitch('a10')"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script-1.js"></script>
+</body>
+
+</html>

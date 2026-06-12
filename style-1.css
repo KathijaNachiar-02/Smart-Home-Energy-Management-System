@@ -1,0 +1,674 @@
+/* ============================================
+   SMART HOME EMS — Premium Futuristic Dark UI
+   ============================================ */
+
+/* 1. DYNAMIC THEME VARIABLES */
+:root {
+  /* Dark Mode Defaults */
+  --dynamic-bg: radial-gradient(ellipse at 10% 0%, #1a1040 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 0%, #0c2340 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, #0d1f2d 0%, transparent 60%),
+                #080b14;
+  --dynamic-text: #f3f4f6;
+  --dynamic-card: rgba(255, 255, 255, 0.035);
+  --dynamic-nav: rgba(10, 14, 26, 0.75);
+  --dynamic-border: rgba(255, 255, 255, 0.07);
+
+  /* Link to dynamic values */
+  --bg-gradient: var(--dynamic-bg);
+  --text-primary: var(--dynamic-text);
+  --card-bg: var(--dynamic-card);
+  --nav-bg: var(--dynamic-nav);
+  --card-border: var(--dynamic-border);
+
+  /* Constant Brand Palette */
+  --bg-color: #080b14;
+  --text-secondary: #8b95a8;
+  --accent: #0ea5e9;
+  --accent-glow: rgba(14, 165, 233, 0.4);
+  --success: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.35);
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.35);
+
+  /* Glass effect globals */
+  --glass-blur: 20px;
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 30px rgba(255, 255, 255, 0.02);
+}
+
+/* 2. LIGHT MODE OVERRIDES */
+[data-theme="light"] {
+  --dynamic-bg: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 50%, #dbeafe 100%);
+  --dynamic-text: #1f2937;
+  --dynamic-card: rgba(255, 255, 255, 0.75);
+  --dynamic-nav: rgba(255, 255, 255, 0.85);
+  --dynamic-border: rgba(0, 0, 0, 0.08);
+  --text-secondary: #6b7280;
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] body::after {
+  opacity: 0.02;
+}
+
+[data-theme="light"] .navbar {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .appliance-card:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* 3. THEME TOGGLE */
+.theme-toggle {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 6px;
+}
+
+.theme-toggle:hover {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: var(--accent);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+}
+
+/* 4. GLOBAL RESET + TYPOGRAPHY */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.4s ease;
+  position: relative;
+}
+
+/* Scanline / Grid Overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255, 255, 255, 0.008) 60px,
+      rgba(255, 255, 255, 0.008) 61px
+    );
+  opacity: 0.6;
+}
+
+/* =============================
+   5. FLOATING ISLAND NAVBAR
+   ============================= */
+.navbar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  padding: 12px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--card-border);
+  position: sticky;
+  top: 14px;
+  z-index: 1000;
+  max-width: 1160px;
+  margin: 14px auto 0;
+  border-radius: 50px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    var(--glass-inner-glow);
+  transition: background 0.4s ease, box-shadow 0.3s ease;
+}
+
+.navbar h2 {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.navbar h2 i {
+  color: var(--accent);
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+  animation: boltPulse 3s ease-in-out infinite;
+}
+
+@keyframes boltPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px var(--accent-glow)); }
+  50% { filter: drop-shadow(0 0 18px var(--accent-glow)) brightness(1.2); }
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.3s ease;
+  padding: 8px 14px;
+  border-radius: 25px;
+  position: relative;
+}
+
+.navbar a:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Active Nav Link */
+.navbar a.active {
+  color: var(--accent);
+  background: rgba(14, 165, 233, 0.08);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.12);
+}
+
+.navbar a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* =============================
+   6. MAIN CONTAINER
+   ============================= */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 25px;
+  animation: fadeSlideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================
+   7. GLASS CARDS — Enhanced
+   ============================= */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    var(--glass-inner-glow);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    var(--glass-inner-glow);
+}
+
+.card h1,
+.card h2 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card h1 i,
+.card h2 i {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* =============================
+   8. DASHBOARD STAT GRID
+   ============================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.grid.grid-2col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 768px) {
+  .grid.grid-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 20px 0 0 20px;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.stat h3 {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat p {
+  font-size: 32px;
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat.success::before {
+  background: var(--success);
+  box-shadow: 0 0 12px var(--success-glow);
+}
+
+.stat.danger::before {
+  background: var(--danger);
+  box-shadow: 0 0 12px var(--danger-glow);
+}
+
+/* =============================
+   9. SVG PROGRESS RING
+   ============================= */
+.progress-ring-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+}
+
+.progress-ring-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 14px;
+}
+
+.progress-ring-wrapper svg {
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-ring-fill.accent {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.progress-ring-fill.success {
+  stroke: var(--success);
+  filter: drop-shadow(0 0 6px var(--success-glow));
+}
+
+.progress-ring-fill.danger {
+  stroke: var(--danger);
+  filter: drop-shadow(0 0 6px var(--danger-glow));
+}
+
+.progress-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-value .ring-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.progress-ring-value .ring-unit {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.progress-ring-card h3 {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* =============================
+   10. CHART.JS CONTAINER
+   ============================= */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  margin-top: 10px;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =============================
+   11. APPLIANCES GRID — Enhanced
+   ============================= */
+.appliances-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.appliance-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--glass-inner-glow);
+}
+
+/* Micro-interaction: scale on hover */
+.appliance-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: scale(1.025) translateY(-2px);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.2),
+    var(--glass-inner-glow);
+}
+
+/* Active glow on the card */
+.appliance-card.active {
+  border-color: rgba(16, 185, 129, 0.25);
+  box-shadow:
+    0 0 24px rgba(16, 185, 129, 0.12),
+    0 0 48px rgba(16, 185, 129, 0.06),
+    var(--glass-inner-glow);
+}
+
+.appliance-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.appliance-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text-secondary);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Active icon: glow + pulse animation */
+.appliance-card.active .appliance-icon {
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 18px var(--success-glow);
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    box-shadow: 0 0 16px var(--success-glow);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 28px var(--success-glow), 0 0 48px rgba(16, 185, 129, 0.15);
+    transform: scale(1.06);
+  }
+}
+
+.appliance-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.appliance-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  transition: color 0.3s ease;
+}
+
+.appliance-card.active .appliance-status {
+  color: var(--success);
+}
+
+/* =============================
+   12. TOGGLE SWITCH
+   ============================= */
+.toggle {
+  width: 56px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.toggle::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.toggle.active {
+  background: var(--success);
+  box-shadow: 0 0 16px var(--success-glow);
+}
+
+.toggle.active::after {
+  transform: translateX(26px);
+}
+
+/* =============================
+   13. TEXT UTILITIES
+   ============================= */
+.small-text {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.highlight-bill {
+  font-size: 38px !important;
+  color: var(--accent) !important;
+  text-shadow: 0 0 24px var(--accent-glow);
+  font-weight: 700;
+}
+
+.feature-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.feature-tag i {
+  color: var(--accent);
+}
+
+.feature-tag:hover {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(14, 165, 233, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.1);
+}
+
+/* =============================
+   14. RESPONSIVE
+   ============================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 14px 20px;
+    gap: 12px;
+    margin: 10px 12px 0;
+    max-width: none;
+  }
+
+  .navbar ul {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .navbar a {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .container {
+    padding: 0 15px;
+    margin: 20px auto;
+  }
+
+  .progress-ring-wrapper {
+    width: 110px;
+    height: 110px;
+  }
+
+  .progress-ring-wrapper svg {
+    width: 110px;
+    height: 110px;
+  }
+
+  .progress-ring-value .ring-number {
+    font-size: 22px;
+  }
+
+  .chart-container {
+    height: 240px;
+  }
+}

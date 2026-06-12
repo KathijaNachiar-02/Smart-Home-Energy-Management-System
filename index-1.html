@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Smart Home EMS</title>
+  <meta name="description" content="Smart Home Energy Management System — monitor, control, and optimize your home energy usage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style-1.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <h2><i class="fa-solid fa-bolt"></i> Smart Home EMS</h2>
+    <ul>
+      <li><a href="index-1.html" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="Dashboard-1.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="appliances-1.html"><i class="fa-solid fa-plug"></i> Appliances</a></li>
+      <li><a href="about-1.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+      <li><button id="theme-btn" class="theme-toggle"><i class="fa-solid fa-moon"></i></button></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- HERO CARD -->
+    <div class="card">
+      <h1><i class="fa-solid fa-microchip"></i> Home Energy Monitoring & Automation System</h1>
+      <p class="small-text" style="margin-top:12px;">
+        A centralized platform for monitoring electrical parameters, controlling household loads,
+        and improving energy efficiency and safety in residential environments.
+      </p>
+    </div>
+
+    <!-- INNOVATIVE STATUS PANEL -->
+    <div class="grid">
+      <div class="card stat success">
+        <h3><i class="fa-solid fa-wifi"></i> System Status</h3>
+        <p>Online</p>
+      </div>
+
+      <div class="card stat">
+        <h3><i class="fa-solid fa-network-wired"></i> Connected Devices</h3>
+        <p><span data-counter="10">0</span></p>
+      </div>
+
+      <div class="card stat">
+        <h3><i class="fa-solid fa-satellite-dish"></i> Network Mode</h3>
+        <p>Local Wi-Fi</p>
+      </div>
+
+      <div class="card stat success">
+        <h3><i class="fa-solid fa-clock"></i> Data Mode</h3>
+        <p>Real-Time</p>
+      </div>
+    </div>
+
+    <!-- SMART INSIGHTS -->
+    <div class="card">
+      <h2><i class="fa-solid fa-lightbulb"></i> Smart Energy Insights</h2>
+      <p class="small-text" style="margin-top:10px;">
+        The system continuously analyzes voltage, current, and power data to provide
+        meaningful insights into household energy usage. This enables detection of
+        high-consumption appliances, abnormal usage patterns, and future expansion
+        towards intelligent features such as NILM and machine-learning-based analysis.
+      </p>
+
+      <div style="margin-top:20px;display:flex;gap:15px;flex-wrap:wrap;">
+        <span class="feature-tag"><i class="fa-solid fa-leaf"></i> Energy Awareness</span>
+        <span class="feature-tag"><i class="fa-solid fa-sliders"></i> Load Optimization</span>
+        <span class="feature-tag"><i class="fa-solid fa-shield-halved"></i> Safety Monitoring</span>
+        <span class="feature-tag"><i class="fa-solid fa-lock"></i> Privacy-Focused</span>
+      </div>
+    </div>
+
+    <!-- FOOTER NOTE -->
+    <div class="card">
+      <p class="small-text" style="text-align: center;">
+        <i class="fa-solid fa-code"></i> Designed for academic demonstration, real-time monitoring, and scalable smart
+        home deployment.
+      </p>
+    </div>
+
+  </div>
+
+  <script src="script-1.js"></script>
+</body>
+
+</html>

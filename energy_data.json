@@ -1,0 +1,241 @@
+{
+  "summary": {
+    "totalRecords": 100000,
+    "totalEnergyKwh": 149995.16,
+    "avgEnergyPerRecord": 1.5,
+    "avgTemperature": 15.0,
+    "estimatedBill": 1049966.12
+  },
+  "applianceBreakdown": [
+    {
+      "name": "Air Conditioning",
+      "totalKwh": 35233.06,
+      "count": 10067,
+      "avgKwh": 3.5
+    },
+    {
+      "name": "Heater",
+      "totalKwh": 34930.78,
+      "count": 10018,
+      "avgKwh": 3.487
+    },
+    {
+      "name": "Dishwasher",
+      "totalKwh": 11138.51,
+      "count": 10095,
+      "avgKwh": 1.103
+    },
+    {
+      "name": "Lights",
+      "totalKwh": 11092.12,
+      "count": 10201,
+      "avgKwh": 1.087
+    },
+    {
+      "name": "Oven",
+      "totalKwh": 10963.51,
+      "count": 9939,
+      "avgKwh": 1.103
+    },
+    {
+      "name": "Washing Machine",
+      "totalKwh": 10962.35,
+      "count": 9953,
+      "avgKwh": 1.101
+    },
+    {
+      "name": "Microwave",
+      "totalKwh": 10951.26,
+      "count": 9947,
+      "avgKwh": 1.101
+    },
+    {
+      "name": "Computer",
+      "totalKwh": 10893.63,
+      "count": 9944,
+      "avgKwh": 1.095
+    },
+    {
+      "name": "TV",
+      "totalKwh": 10867.97,
+      "count": 9905,
+      "avgKwh": 1.097
+    },
+    {
+      "name": "Fridge",
+      "totalKwh": 2961.97,
+      "count": 9931,
+      "avgKwh": 0.298
+    }
+  ],
+  "seasonBreakdown": [
+    {
+      "season": "Spring",
+      "totalKwh": 37940.8
+    },
+    {
+      "season": "Fall",
+      "totalKwh": 37477.55
+    },
+    {
+      "season": "Summer",
+      "totalKwh": 37328.5
+    },
+    {
+      "season": "Winter",
+      "totalKwh": 37248.31
+    }
+  ],
+  "monthlyTrend": [
+    {
+      "month": "2023-01",
+      "totalKwh": 12895.35
+    },
+    {
+      "month": "2023-02",
+      "totalKwh": 11432.36
+    },
+    {
+      "month": "2023-03",
+      "totalKwh": 12521.38
+    },
+    {
+      "month": "2023-04",
+      "totalKwh": 12590.0
+    },
+    {
+      "month": "2023-05",
+      "totalKwh": 12756.11
+    },
+    {
+      "month": "2023-06",
+      "totalKwh": 12594.69
+    },
+    {
+      "month": "2023-07",
+      "totalKwh": 12639.7
+    },
+    {
+      "month": "2023-08",
+      "totalKwh": 12543.54
+    },
+    {
+      "month": "2023-09",
+      "totalKwh": 12145.26
+    },
+    {
+      "month": "2023-10",
+      "totalKwh": 12858.83
+    },
+    {
+      "month": "2023-11",
+      "totalKwh": 12273.87
+    },
+    {
+      "month": "2023-12",
+      "totalKwh": 12344.85
+    },
+    {
+      "month": "2024-01",
+      "totalKwh": 399.22
+    }
+  ],
+  "hourlyPattern": [
+    {
+      "hour": 0,
+      "totalKwh": 6384.87
+    },
+    {
+      "hour": 1,
+      "totalKwh": 6112.36
+    },
+    {
+      "hour": 2,
+      "totalKwh": 6314.2
+    },
+    {
+      "hour": 3,
+      "totalKwh": 6173.64
+    },
+    {
+      "hour": 4,
+      "totalKwh": 6430.35
+    },
+    {
+      "hour": 5,
+      "totalKwh": 6270.61
+    },
+    {
+      "hour": 6,
+      "totalKwh": 6373.11
+    },
+    {
+      "hour": 7,
+      "totalKwh": 6369.09
+    },
+    {
+      "hour": 8,
+      "totalKwh": 6233.42
+    },
+    {
+      "hour": 9,
+      "totalKwh": 6221.32
+    },
+    {
+      "hour": 10,
+      "totalKwh": 6181.61
+    },
+    {
+      "hour": 11,
+      "totalKwh": 6291.27
+    },
+    {
+      "hour": 12,
+      "totalKwh": 6275.8
+    },
+    {
+      "hour": 13,
+      "totalKwh": 6204.59
+    },
+    {
+      "hour": 14,
+      "totalKwh": 6441.42
+    },
+    {
+      "hour": 15,
+      "totalKwh": 6116.09
+    },
+    {
+      "hour": 16,
+      "totalKwh": 6135.69
+    },
+    {
+      "hour": 17,
+      "totalKwh": 6232.93
+    },
+    {
+      "hour": 18,
+      "totalKwh": 6255.24
+    },
+    {
+      "hour": 19,
+      "totalKwh": 6087.8
+    },
+    {
+      "hour": 20,
+      "totalKwh": 6055.79
+    },
+    {
+      "hour": 21,
+      "totalKwh": 6262.87
+    },
+    {
+      "hour": 22,
+      "totalKwh": 6337.76
+    },
+    {
+      "hour": 23,
+      "totalKwh": 6233.33
+    }
+  ]
+}
